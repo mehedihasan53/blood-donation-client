@@ -6,6 +6,8 @@
 
 BloodConnect is not just a donation portal; it's a mission-critical platform designed with a **Security-First** and **Scalable Architecture**. Built to handle real-time blood requests, user role-based access control (RBAC), and complex data relationships, it ensures high availability for life-saving situations.
 
+The [BloodConnect case study](https://mehedi-hasan-emon.vercel.app/projects/blood-donation-platform) explains how donors, volunteers and administrators work from the same request history with different permissions.
+
 ---
 
 ## 🏗️ System Architecture & Engineering 
