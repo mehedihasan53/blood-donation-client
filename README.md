@@ -1,60 +1,30 @@
-# 🩸 BloodConnect: A Production-Grade Blood Donation Ecosystem
+# BloodConnect | Blood donor search and request management
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-red?style=for-the-badge)](https://snazzy-salamander-1be15f.netlify.app/)
-[![Client Repo](https://img.shields.io/badge/Client-GitHub-blue?style=for-the-badge)](https://github.com/mehedihasan53/blood-donation-client.git)
-[![Server Repo](https://img.shields.io/badge/Server-GitHub-black?style=for-the-badge)](https://github.com/mehedihasan53/blood-donation-server.git)
+[Mehedi Hasan Emon](https://github.com/mehedihasan53) · [Portfolio](https://mehedi-hasan-emon.vercel.app/) · [Case study](https://mehedi-hasan-emon.vercel.app/projects/blood-donation-platform) · [Live demo](https://snazzy-salamander-1be15f.netlify.app/) · [Express API](https://github.com/mehedihasan53/blood-donation-server)
 
-BloodConnect is not just a donation portal; it's a mission-critical platform designed with a **Security-First** and **Scalable Architecture**. Built to handle real-time blood requests, user role-based access control (RBAC), and complex data relationships, it ensures high availability for life-saving situations.
+BloodConnect helps people search by blood group and location. I built the React client around a shared request history so each user can see the actions relevant to their role.
 
-The [BloodConnect case study](https://mehedi-hasan-emon.vercel.app/projects/blood-donation-platform) explains how donors, volunteers and administrators work from the same request history with different permissions.
+![BloodConnect — donor search and registration on the homepage](https://raw.githubusercontent.com/mehedihasan53/portfolio_mehedi/4e9e7d5b0190d64f1a210e15dc622262a6eb29d5/public/images/projects/bloodconnect-ui.jpg)
 
----
+## One request, three roles
 
-## 🏗️ System Architecture & Engineering 
+- **Donors** create requests and follow their status in a personal dashboard.
+- **Volunteers** help coordinate open requests and update their progress.
+- **Administrators** manage users, roles and requests across the platform.
 
-As a production-level application, BloodConnect implements several high-end engineering patterns:
+## How requests move through the app
 
-### 1. Role-Based Access Control (RBAC)
+A search starts with a district and upazila. The client sends filters to the API and displays matching results. A request starts as pending, moves to in progress and ends as completed or canceled. The status lets a volunteer see which requests still need attention.
 
-The system uses a 3-tier authorization layer:
+## Implementation
 
-- **Admin Layer:** Full CRUD over users, requests, and system configurations.
-- **Volunteer Layer:** Content moderation and request status management without administrative destructive power. 
-- **Donor Layer:** Personal dashboard for tracking requests and profile management.
+- **Client** · React, Vite, React Router, Tailwind CSS and React Hook Form
+- **Data and charts** · Axios for API requests and Recharts for dashboard summaries
+- **Identity** · Firebase Authentication on the client and Firebase Admin in the server project
+- **API** · Node.js, Express and MongoDB
 
-### 2. State Management & Data Fetching 
+## Local development
 
-- **Optimistic UI Updates:** Used via TanStack Query for a seamless UX during status transitions.
-- **Persistence:** JWT-based authentication combined with Firebase for robust session handling.
+Install dependencies with `npm install` and start Vite with `npm run dev`. Use a development Firebase project and the [companion server](https://github.com/mehedihasan53/blood-donation-server) for authenticated workflows. Run `npm run lint` and `npm run build` before submitting changes.
 
-### 3. Security Implementation
-
-- **JWT Verification:** Custom middleware on the server side to protect private API endpoints.
-- **Data Validation:** Strict schema validation on MongoDB to prevent NoSQL injection and ensure data integrity.
-- **CORS Configuration:** Restrictive cross-origin resource sharing to prevent unauthorized access.
-
----
-
-## 🚀 Advanced Features
-
-- **📍 Intelligent Geolocation Logic:** Filter-based matching using District/Upazila hierarchy to find the nearest donors quickly.
-- **⏱️ Real-time Status Tracking:** Blood requests transition through states (`Pending` → `InProgress` → `Done`/`Canceled`) with automatic UI updates.
-- **📊 Comprehensive Analytics:** Admin dashboard with statistical overview of total users, pending requests, and successful donations.
-- **📱 Fluid UI/UX:** Built with Tailwind CSS focusing on **Mobile-First Design**, ensuring accessibility during emergencies.
-
----
-
-## 🛠️ Technical Implementation (The Stack)
-
-### Frontend (Modern SPA)
-
-- **React (Vite):** Blazing fast build tool for high performance.
-- **Axios Interceptors:** Centralized API handling with automatic token injection.
-
-### Backend (RESTful API)
-
-- **Node.js & Express:** Lightweight, event-driven architecture for handling high-concurrency requests.
-- **MongoDB Aggregations:** Complex data querying for efficient donor matching.
-- **JWT Security:** Middleware-based protection for all sensitive routes.
-
----
+Use fictional examples when exploring the demo. Do not submit real donor or patient information.
